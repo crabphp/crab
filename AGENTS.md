@@ -20,7 +20,7 @@ A JSON API on the Crab framework. The server is long-running: one process serves
 | Event objects | `app/Events/` |
 | Models: a class per table extending `Crab\Tide\Model`, read, changed and saved | `app/Models/`, named after the row: `app/Models/Post.php` reads `posts` |
 | Records: a readonly class for a join or report's row, read with `->into(PostRow::class)` | `app/`, named after the row: `app/PostRow.php` |
-| Runs (work of many steps that survives crashes) and actors (one per key, a message at a time) | classes with `handle()` in `app/Actions/`; runs need `php cua runs:install` and `php cua migrate` once |
+| Runs (work of many steps that survives crashes) and actors (one per key, a message at a time) | classes with `handle()` in `app/Actions/`. Neither is installed: runs need `composer require crabphp/runs`, `QueuePlugin` then `RunsPlugin` in `app.php`'s `withPlugins()`, and `php cua queue:install`, `php cua runs:install` and `php cua migrate` once; actors need `composer require crabphp/actors` and `BroadcastPlugin` then `ActorsPlugin` |
 | Settings | `config/`, the only place `env()` is called; read them with `config('file.key')` |
 | Tables | `php cua make:migration create_posts_table` writes one in `database/migrations/` |
 | Tests | `tests/` |
