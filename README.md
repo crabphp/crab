@@ -39,6 +39,7 @@ app.php                      describes the application: plugins, routes, middlew
 routes/web.php               HTTP routes
 routes/console.php           your commands
 app/Actions/                 route actions as classes
+app/Models/                  your models, one per table, with Tide
 app/Setup.php                your services
 config/                      settings, read from .env; config('file.key') reads one
 storage/                     logs and the SQLite file; never committed
@@ -54,6 +55,8 @@ AGENTS.md                    the conventions, for coding agents
 | Middleware | `php cua make:middleware RequireAdmin` |
 | A table | `php cua make:migration create_posts_table`, then `php cua migrate`; `php cua migrate:fresh` starts the database over |
 | A setting the framework has | `php cua config:publish server` writes every server setting, at its default |
+
+Models come with [Tide](https://github.com/crabphp/tide), already installed: a class in `app/Models/` extending `Crab\Tide\Model`, whose typed properties are its columns. [Its guide](https://github.com/crabphp/tide/blob/main/docs/guide.md) shows the rest.
 
 The database is SQLite in `storage/database.sqlite` until you set `DB_DRIVER=mysql` and `DB_DATABASE` (with `DB_HOST`, `DB_USERNAME` and `DB_PASSWORD`) in `.env`.
 

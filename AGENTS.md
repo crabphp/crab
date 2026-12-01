@@ -6,7 +6,7 @@ A JSON API on the Crab framework. The server is long-running: one process serves
 
 - `php cua describe` prints the whole application: every route with what it takes, the middleware, commands, scheduled tasks, listeners, servers, databases and settings. Read it before reading files.
 - `php cua` lists the commands; `php cua <command> --help` explains one.
-- The framework's guide is in `vendor/crabphp/framework/docs/`, one page per topic.
+- The framework's guide is in `vendor/crabphp/framework/docs/`, one page per topic. Models have their own: `vendor/crabphp/tide/docs/guide.md`, with every rule in `vendor/crabphp/tide/README.md`.
 
 ## Where things go
 
@@ -18,7 +18,8 @@ A JSON API on the Crab framework. The server is long-running: one process serves
 | Middleware, input classes | `app/Http/`; `php cua make:middleware RequireAdmin` |
 | Services, listeners, scheduled tasks | `register()` of `app/Setup.php` |
 | Event objects | `app/Events/` |
-| Records: a readonly class for one table's row, read with `->into(Post::class)` | `app/`, named after the row: `app/Post.php` |
+| Models: a class per table extending `Crab\Tide\Model`, read, changed and saved | `app/Models/`, named after the row: `app/Models/Post.php` reads `posts` |
+| Records: a readonly class for a join or report's row, read with `->into(PostRow::class)` | `app/`, named after the row: `app/PostRow.php` |
 | Runs (work of many steps that survives crashes) and actors (one per key, a message at a time) | classes with `handle()` in `app/Actions/`; runs need `php cua runs:install` and `php cua migrate` once |
 | Settings | `config/`, the only place `env()` is called; read them with `config('file.key')` |
 | Tables | `php cua make:migration create_posts_table` writes one in `database/migrations/` |
@@ -32,6 +33,7 @@ Make a folder when it has a file, not before. Nothing is found by convention: a 
 - Services go in the action's constructor, never in `handle()`'s parameters.
 - Never keep request data in a property or a static: the worker keeps the object for the next request.
 - Return an array to answer with JSON, or a `Crab\Http\Response` to set the status or a header.
+- Use a model for a row you read, change and save, with its relations loaded by `with()`, never in a loop. Joins, totals, reports and writes to many rows at once are the query builder's, with an `into()` record for the shape.
 - Bind SQL values with `?` or `:name`; never put a value into the SQL text.
 - `APP_KEY` in `.env` is the application's secret, read as `config('app.key')`; `php cua key:generate` writes one. Never commit `.env`, and never replace a key in use without `--force`: it ends every cookie session.
 - A queued job may run more than once; write it so that running twice does no harm.
